@@ -1,0 +1,96 @@
+# ======================================================
+# robots.txt for https://hashylee.cn/
+# 此规则遵循 Robots Exclusion Standard，禁止爬虫访问私密或无关内容
+# 并允许抓取站点首页、英文作者档案、资源目录等公开页面。
+#
+# 文件位置：须放置于 https://hashylee.cn/robots.txt
+# 编码：UTF-8
+# ======================================================
+
+# --------- 全局规则（针对所有爬虫） ---------
+User-agent: *
+# 屏蔽可能存在的后台管理、草稿或临时资源
+Disallow: /admin/
+Disallow: /private/
+Disallow: /drafts/
+Disallow: /logs/
+# 如未来创建测试页面，可在此处添加更多 Disallow 规则
+
+# 允许访问下列公开资源和页面
+Allow: /$
+Allow: /en.html
+Allow: /images/
+Allow: /css/
+Allow: /index.html
+Allow: /index2.html
+Allow: /index3.html
+Allow: /index4.html
+Allow: /index5.html
+Allow: /index6.html
+Allow: /yzsj.html
+Allow: /date/
+Allow: /yzsj/
+
+# 如果你在根目录下有其他公开文件夹，可继续添加 Allow 规则
+
+# 指定站点地图位置，帮助爬虫快速抓取站点页面
+Sitemap: https://hashylee.cn/sitemap.xml
+
+# --------- 针对特定爬虫的规则示例 ---------
+# 若需对 Googlebot 添加特殊规则，可参考如下格式
+User-agent: Googlebot
+# 暂无额外限制，Googlebot 可抓取所有允许内容
+Disallow:
+
+# --------- 封禁纯 AI 训练/采集爬虫（高流量消耗，不影响搜索收录） ---------
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+# --------- 保留正规搜索引擎（确保搜索收录不受影响） ---------
+User-agent: Baiduspider
+Disallow:
+
+User-agent: Bingbot
+Disallow:
+
+# 若某些爬虫需要更严格的限制，可依照以下示例
+# User-agent: BadBot
+# Disallow: /
+
+# ======================================================
+# 说明：
+# 1. 'User-agent: *' 适用于所有标准爬虫。
+# 2. 'Sitemap' 必须位于 robots.txt 中顶层，非注释形式。
+# 3. 若网站无相关目录，可删除对应 Disallow 或 Allow 行。
+# 4. 更改 robots.txt 后可通过 Google Search Console 请求重新抓取。
+# ======================================================

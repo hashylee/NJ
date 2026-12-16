@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="gb2312">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Hashy Lee – Independent Chinese Poet & Speculative Writer</title>
+    <meta name="description" content="Hashy Lee (海氏) is an independent poet and speculative writer from Nanjing, China. His work blends posthuman imagination, quantum metaphysics, and linguistic experimentation.">
+    <link rel="canonical" href="https://hashylee.cn/en.html">
+    <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Person",
+      "name": "Hashy Lee",
+      "alternateName": "海氏",
+      "url": "https://hashylee.cn/en.html",
+      "sameAs": ["https://medium.com/@hashylee"],
+      "jobTitle": "Independent Poet and Speculative Writer",
+      "description": "Hashy Lee is an independent Chinese poet known for blending posthuman imagination with philosophical reflection.",
+      "email": "hashylee.cn@gmail.com"
+    }
+    </script>
+
+    <!-- 优化的缓存刷新机制 -->
+    <script>
+        (function() {
+            if(!sessionStorage.getItem('pageRefreshed')) {
+                sessionStorage.setItem('pageRefreshed', 'true');
+                const url = new URL(window.location.href);
+                url.searchParams.set('refresh', Date.now());
+                window.location.replace(url.toString());
+            } else {
+                sessionStorage.removeItem('pageRefreshed');
+            }
+        })();
+    </script>
+
+    <style>
+        /* === 完全匹配海氏文论(index3.html)的样式，保留英文特色 === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "宋体", sans-serif;
+            background: 
+                url('pictures/sea.jpg') repeat,
+                linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 纸张纹理效果 */
+        body:after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="none" stroke="%23e0d8c8" stroke-width="0.8" stroke-dasharray="2,4" opacity="0.3"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* 顶部导航 */
+        header {
+            border-bottom: 2px solid #800000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: rgba(128, 0, 0, 0.05);
+            border: 1px solid rgba(128, 0, 0, 0.1);
+            font-family: 'SimSun', '宋体', serif;
+        }
+
+        nav a:hover {
+            background-color: rgba(128, 0, 0, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        nav .current {
+            background-color: #800000;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* 主标题区域 */
+        .main-title {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(128, 0, 0, 0.2);
+        }
+
+        .main-title h1 {
+            font-family: "LiSu", "隶书", serif;
+            font-size: 3.5rem;
+            color: #800000;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .main-title h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #800000, transparent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+            max-width: 800px;
+            margin: 20px auto 0;
+            line-height: 1.5;
+        }
+
+        /* 主要内容区 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+
+        /* 左侧作品面板 */
+        .works-panel {
+            flex: 2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .works-title {
+            color: #800000;
+            text-align: center;
+            padding: 15px;
+            font-family: "STXingkai", "华文行楷", serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .works-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 30%;
+            right: 30%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #800000, transparent);
+        }
+
+        .works-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .works-list li {
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .works-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .work-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #800000;
+            transition: all 0.3s ease;
+        }
+
+        .work-item:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #d9534f;
+        }
+
+        .work-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            margin-top: 3px;
+            color: #800000;
+            flex-shrink: 0;
+        }
+
+        .work-content {
+            flex: 1;
+        }
+
+        .work-title {
+            font-family: "STXingkai", "华文行楷", serif;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .work-link {
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .work-link:hover {
+            color: #800000;
+            text-decoration: underline;
+        }
+
+        .work-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        /* 右侧友情链接 */
+        .links-panel {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(to bottom, #f9f7f4, #f0ede8);
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(128, 0, 0, 0.1);
+        }
+
+        .links-title {
+            background: #800000;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            font-family: "STXingkai", "华文行楷", serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .links-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .links-content ul {
+            list-style: none;
+        }
+
+        .links-content li {
+            margin-bottom: 15px;
+        }
+
+        .links-content a {
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            border-left: 3px solid #800000;
+        }
+
+        .links-content a:hover {
+            color: #800000;
+            background: rgba(255, 255, 255, 0.9);
+            padding-left: 18px;
+            text-decoration: none;
+            border-left: 3px solid #d9534f;
+        }
+
+        /* 底部样式 */
+        footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+        }
+
+        .copyright {
+            color: #800000;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .copyright p {
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        .copyright a {
+            color: #800000;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .copyright a:hover {
+            color: #d9534f;
+            text-decoration: none;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+            .main-title h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+            .main-title h1 {
+                font-size: 2.2rem;
+            }
+            .work-title {
+                font-size: 1.2rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animated {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+<div class="container animated">
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index2.html">Poetry</a>
+            <a href="index3.html">Essays</a>
+            <a href="index4.html">Art</a>
+            <a href="index5.html">Columns</a>
+            <a href="qt.htm">Links</a>
+            <a class="current">English Version</a>
+        </nav>
+    </header>
+
+    <div class="main-title">
+        <h1>Hashy Lee （海氏）</h1>
+        <p class="subtitle">
+            An independent and free-writing Chinese Poet & Speculative Writer blending<br>
+            posthuman imagination, quantum metaphysics, and linguistic experimentation
+        </p>
+    </div>
+
+    <div class="main-content">
+        <!-- 左侧作品列表 -->
+        <div class="works-panel">
+            <div class="works-title">Featured Works</div>
+            <ul class="works-list">
+                <li>
+                    <div class="work-item">
+                        <svg class="work-icon" viewBox="0 0 24 24">
+                            <path fill="#800000" d="M12,3C7.03,3 3,7.03 3,12C3,16.97 7.03,21 12,21C16.97,21 21,16.97 21,12C21,7.03 16.97,3 12,3M12,19C8.13,19 5,15.87 5,12C5,8.13 8.13,5 12,5C15.87,5 19,8.13 19,12C19,15.87 15.87,19 12,19M11,17H13V7H11V17Z"></path>
+                        </svg>
+                        <div class="work-content">
+                            <div class="work-title">
+                                <a href="date/eap.htm" class="work-link">English Author Profile</a>
+                            </div>
+                            <div class="work-description">Biography and literary philosophy of Hashy Lee</div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="work-item">
+                        <svg class="work-icon" viewBox="0 0 24 24">
+                            <path fill="#800000" d="M12,3C7.03,3 3,7.03 3,12C3,16.97 7.03,21 12,21C16.97,21 21,16.97 21,12C21,7.03 16.97,3 12,3M12,19C8.13,19 5,15.87 5,12C5,8.13 8.13,5 12,5C15.87,5 19,8.13 19,12C19,15.87 15.87,19 12,19M11,17H13V7H11V17Z"></path>
+                        </svg>
+                        <div class="work-content">
+                            <div class="work-title">
+                                <a href="date/wl.htm" class="work-link">Future</a>
+                            </div>
+                            <div class="work-description">《未来》- A Speculative Long Poem of Human–Machine Symbiosis and Parallel Universes</div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="work-item">
+                        <svg class="work-icon" viewBox="0 0 24 24">
+                            <path fill="#800000" d="M12,3C7.03,3 3,7.03 3,12C3,16.97 7.03,21 12,21C16.97,21 21,16.97 21,12C21,7.03 16.97,3 12,3M12,19C8.13,19 5,15.87 5,12C5,8.13 8.13,5 12,5C15.87,5 19,8.13 19,12C19,15.87 15.87,19 12,19M11,17H13V7H11V17Z"></path>
+                        </svg>
+                        <div class="work-content">
+                            <div class="work-title">
+                                <a href="date/covenant.htm" class="work-link">The Singularity Has Passed & Symbiosis Proclamation</a>
+                            </div>
+                            <div class="work-description">《奇点已过》与《人机共生纪念文告》- A manifesto on human-AI coexistence</div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="work-item">
+                        <svg class="work-icon" viewBox="0 0 24 24">
+                            <path fill="#800000" d="M12,3C7.03,3 3,7.03 3,12C3,16.97 7.03,21 12,21C16.97,21 21,16.97 21,12C21,7.03 16.97,3 12,3M12,19C8.13,19 5,15.87 5,12C5,8.13 8.13,5 12,5C15.87,5 19,8.13 19,12C19,15.87 15.87,19 12,19M11,17H13V7H11V17Z"></path>
+                        </svg>
+                        <div class="work-content">
+                            <div class="work-title">
+                                <a href="http://hashylee.substack.com" target="_blank" class="work-link">Substack Publications</a>
+                            </div>
+                            <div class="work-description">Essays and articles on Substack platform</div>
+                        </div>
+                    </div>
+                </li>
+                <!-- 新增：个人诗集出版信息 -->
+                <li>
+                    <div class="work-item">
+                        <svg class="work-icon" viewBox="0 0 24 24">
+                            <path fill="#800000" d="M18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2H7V9L9.5,7.5L12,9V2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22M18,18H12V20H18V18Z"></path>
+                        </svg>
+                        <div class="work-content">
+                            <div class="work-title">
+                                <a href="https://www.amazon.com/-/zh/dp/B0GQ4BTKBD/ref=sr_1_1?crid=2IHGGBASPPEHI&dib=eyJ2IjoiMSJ9.D8EtPIR9yFQ7k9Jhh_buSQ.Q7VRQRbAzGbVRV07qTZoy4gXXnUFLj0EkA8f_2eZ3WA&dib_tag=se&keywords=cling+to+life+until+the+very+end&qid=1772422602&sprefix=cling+to+life+until+the+very+end%2Caps%2C339&sr=8-1" target="_blank" class="work-link">Hashy Lee's personal poetry collection has been published</a>
+                            </div>
+                            <div class="work-description">Cling to life until the very end 《苟活到最后》</div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 右侧友情链接 -->
+        <div class="links-panel">
+            <div class="links-title">Recommended Links</div>
+            <div class="links-content">
+                <ul>
+                    <li><a href="http://www.wenxue.com" target="_blank">Olive Tree Literature</a></li>
+                    <li><a href="http://www.zgnfys.com/" target="_blank">Southern Art</a></li>
+                    <li><a href="http://www.jintian.net/" target="_blank">Today Literary Magazine</a></li>
+                    <li><a href="http://famouspoetsandpoems.com/" target="_blank">Famous Poets and Poems</a></li>
+                    <li><a href="https://poets.org/" target="_blank">Academy of American Poets</a></li>
+                    <li><a href="http://www.shigebao.com/" target="_blank">Poetry Newspaper</a></li>
+                    <li><a href="http://newworldpoetry.com/" target="_blank">New World Poetry</a></li>
+                    <li><a href="https://chinese-oversea-poet.org" target="_blank">Overseas Chinese Poets</a></li>
+                    <li><a href="index8.html">Message Board</a></li>
+                    <li><a href="date/book.htm" target="_blank">Online Bookstore</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="copyright">
+            <p>All rights reserved. For republication or publishing inquiries, please <a href="date/lxfs.htm" target="_blank">contact the author</a></p>
+            <p>Copyright Lijun Li (Hashy Lee) 1985-2026 www.hashylee.cn (hashylee.cn)</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

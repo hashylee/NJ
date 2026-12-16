@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="gb2312">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>海氏艺术</title>
+    
+    <!-- 优化的缓存刷新方案 -->
+    <script>
+        // 改进的缓存刷新机制
+        (function() {
+            // 检查是否有刷新标记
+            if(!sessionStorage.getItem('pageRefreshed')) {
+                // 设置刷新标记
+                sessionStorage.setItem('pageRefreshed', 'true');
+                
+                // 添加时间戳参数强制刷新
+                const url = new URL(window.location.href);
+                url.searchParams.set('refresh', Date.now());
+                
+                // 使用replace避免历史记录问题
+                window.location.replace(url.toString());
+            } else {
+                // 清除标记以备下次使用
+                sessionStorage.removeItem('pageRefreshed');
+            }
+        })();
+    </script>
+
+    <style>
+
+        /* === 完全匹配海氏诗选(index2.html)的样式 === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "宋体", sans-serif;
+            background: 
+                url('pictures/sea.jpg') repeat,
+                linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* 纸张纹理效果 */
+        body:after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="none" stroke="%23e0d8c8" stroke-width="0.8" stroke-dasharray="2,4" opacity="0.3"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 顶部导航 */
+        header {
+            border-bottom: 2px solid #800000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .site-url {
+            font-size: 1.3rem;
+            color: #800000;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-family: 'SimSun', '宋体', serif;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: rgba(128, 0, 0, 0.05);
+            border: 1px solid rgba(128, 0, 0, 0.1);
+            font-family: 'SimSun', '宋体', serif;
+        }
+        
+        nav a:hover {
+            background-color: rgba(128, 0, 0, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        
+        nav .current {
+            background-color: #800000;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* 主标题区域 */
+        .main-title {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(128, 0, 0, 0.2);
+        }
+        
+        .main-title h1 {
+            font-family: "LiSu", "隶书", serif;
+            font-size: 3.5rem;
+            color: #800000;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+        }
+        
+        .main-title h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #800000, transparent);
+        }
+        
+        /* 主要内容区 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+        
+        /* 艺术分类面板 */
+        .categories-panel {
+            flex: 2;
+            min-width: 300px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .categories-title {
+            color: #800000;
+            text-align: center;
+            padding: 15px;
+            font-family: "STXingkai", "华文行楷", serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .categories-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 30%;
+            right: 30%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #800000, transparent);
+        }
+        
+        .categories-list {
+            list-style: none;
+            padding: 0 20px;
+        }
+        
+        .categories-list li {
+            margin-bottom: 25px;
+            padding: 0;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .categories-list li:hover {
+            transform: translateX(10px);
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #800000;
+            transition: all 0.3s ease;
+        }
+        
+        .category-item:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #d9534f;
+        }
+        
+        .category-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            margin-top: 3px;
+            color: #800000;
+            flex-shrink: 0;
+        }
+        
+        .category-link {
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-family: "STXingkai", "华文行楷", serif;
+        }
+        
+        .category-link:hover {
+            color: #800000;
+            text-decoration: underline;
+        }
+        
+        .works-list {
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+        
+        .work-item {
+            padding: 8px 0;
+            position: relative;
+            list-style: none;
+        }
+        
+        .work-link {
+            color: #333;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            padding-left: 0;
+        }
+        
+        .work-link:hover {
+            color: #800000;
+            text-decoration: underline;
+        }
+        
+        /* 友情链接 */
+        .links-panel {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(to bottom, #f9f7f4, #f0ede8);
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(128, 0, 0, 0.1);
+        }
+        
+        .links-title {
+            background: #800000;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            font-family: "STXingkai", "华文行楷", serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .links-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        
+        .links-content ul {
+            list-style: none;
+        }
+        
+        .links-content li {
+            margin-bottom: 15px;
+            padding: 0;
+            position: relative;
+        }
+        
+        .links-content a {
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            border-left: 3px solid #800000;
+        }
+        
+        .links-content a:hover {
+            color: #800000;
+            background: rgba(255, 255, 255, 0.9);
+            padding-left: 18px;
+            text-decoration: none;
+            border-left: 3px solid #d9534f;
+        }
+        
+        /* 底部样式 */
+        footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+        }
+        
+        .copyright {
+            color: #800000;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        .copyright p {
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        
+        .copyright a {
+            color: #800000;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        .copyright a:hover {
+            color: #d9534f;
+            text-decoration: none;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                margin: 8px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .main-title h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .main-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .category-link {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        /* 修复问号问题 */
+        .work-item::before {
+            content: none !important;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container animated">
+        <header>
+        
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="index2.html">海氏诗选</a>
+                <a href="index3.html">海氏文论</a>
+                <a class="current">海氏艺术</a>
+                <a href="index5.html">海氏专栏</a>
+                <a href="qt.htm">海氏收录链接</a>
+                <a href="en.html">English Version</a>
+            </nav>
+        </header>
+
+        <div class="main-title">
+            <h1>海氏艺术</h1>
+        </div>
+
+        <div class="main-content">
+            <div class="categories-panel">
+                <div class="categories-title">艺术分类</div>
+                <ul class="categories-list">
+                    <li>
+                        <div class="category-item">
+                            <svg class="category-icon" viewBox="0 0 24 24">
+                                <path fill="#800000" d="M12,3V12.26C11.5,12.09 11,12 10.5,12C8.54,12 6.9,13.26 6.28,15H3V18H6.28C6.9,19.74 8.54,21 10.5,21C12.46,21 14.1,19.74 14.72,18H21V15H14.72C14.1,13.26 12.46,12 10.5,12C10,12 9.5,12.09 9,12.26V6H19V3H12M9,7V9H11V7H9M12,7V9H14V7H12M15,7V9H17V7H15M10.5,14C11.6,14 12.5,14.9 12.5,16C12.5,17.11 11.6,18 10.5,18C9.4,18 8.5,17.11 8.5,16C8.5,14.9 9.4,14 10.5,14Z"></path>
+                            </svg>
+                            <div>
+                                <a href="#" class="category-link">旧习曲</a>
+                                <ul class="works-list">
+                                    <li class="work-item">
+                                        <a href="work/hy.mid" class="work-link">回忆</a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a class="work-link">阳光下的春意</a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a class="work-link">童年</a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a class="work-link">迈大步(Rock)</a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a class="work-link">雨在中秋</a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a class="work-link">老道(Rock)</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <div class="category-item">
+                            <svg class="category-icon" viewBox="0 0 24 24">
+                                <path fill="#800000" d="M4,4H7L9,2H15L17,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z"></path>
+                            </svg>
+                            <div>
+                                <a href="#" class="category-link">摄影</a>
+                                <ul class="works-list">
+                                    <li class="work-item">
+                                        <a href="https://mp.weixin.qq.com/s/2785m-itHypkLA3foVQgNA" class="work-link" target="_blank">
+                                            专辑 1
+                                        </a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a href="https://mp.weixin.qq.com/s/bBl8Nhrwxtugyt-4UxRvag" class="work-link" target="_blank">
+                                            专辑 2
+                                        </a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a href="https://mp.weixin.qq.com/s/HUqEsMvswn59ByzdcEoEqA" class="work-link" target="_blank">
+                                            专辑 3
+                                        </a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a href="https://mp.weixin.qq.com/s/uyZBSfmtXgg1PTDqfjdKNQ" class="work-link" target="_blank">
+                                            专辑 4
+                                        </a>
+                                    </li>
+                                    <li class="work-item">
+                                        <a href="index3.html" class="work-link" target="_blank">
+                                            《游记》含摄影
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="links-panel">
+                <div class="links-title">友情链接</div>
+                <div class="links-content">
+                    <ul>
+                        <li><a href="http://www.wenxue.com" target="_blank">橄榄树</a></li>
+                        <li><a href="http://www.zgnfys.com/" target="_blank">南方艺术</a></li>
+                        <li><a href="http://www.jintian.net/today/" target="_blank">今天</a></li>
+                        <li><a href="http://famouspoetsandpoems.com/" target="_blank">Famous Poets and Poems</a></li>
+                        <li><a href="https://poets.org/" target="_blank">Poets</a></li>
+                        <li><a href="http://www.shigebao.com/" target="_blank">诗歌报</a></li>
+                        <li><a href="http://newworldpoetry.com/" target="_blank">新大陆</a></li>
+                        <li><a href="https://chinese-oversea-poet.org" target="_blank">海外诗库</a></li>
+                        <li><a href="index8.html">留言板</a></li>
+                        <li><a href="date/book.htm" target="_blank">网上书店</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="copyright">
+                <p>李笠郡（海氏）版权所有，保留所有权利，转发或出版预先联系。<a href="date/lxfs.htm" target="_blank">（联系点击）</a></p>
+                <p>Copyright Lijun Li (Hashy Lee) 1985-2026 www.hashylee.cn (hashylee.cn)</p>
+                <p>All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    
+   
+</body>
+</html>

@@ -1,0 +1,18 @@
+1\
+<!-- Start Bravenet.com Service Code -->
+<script language="JavaScript" type="text/javascript" src="http://pub37.bravenet.com/counter/code.php?id=392749&usernum=3124279816&cpv=2"></script>
+<!-- End Bravenet.com Service Code -->
+2\
+<script language="JavaScript" src="http://www.yes5.net/mystat.asp?user=8465&style=5"></script>
+3\
+<script src="http://www.xcinfo.ha.cn/jsq/default.asp?User=hashylee&Length=6&x=15&y=20&Mode=003"></script>
+4\
+<script src=http://www.2881.com/count4/count.asp?id=16672&sx=1&ys=47></script>
+5\
+<div align="center"><a href="http://jishuqi.cn/"><img border="0" alt="免费计数器" src="http://jishuqi.cn/hashylee/d.php?cnt" /></a><a href="http://jishuqi.cn/"><img  style="visibility:hidden" alt="免费计数器" src="http://c.hitcounter.cn/chit.cfm?u=hashylee" /></a></div>
+您也许可以使用以下的隐藏计数器纪录访客访问的其他页。
+<a href="http://jishuqi.cn/"><img style="visibility:hidden" alt="免费计数器" src="http://c.hitcounter.cn/chit.cfm?u=hashylee" /></a>
+您可以在这检查您的访客日志页。
+http://c.hitcounter.cn/hashylee/991209.txt
+6\
+<script src="http://www.88wz.net/jishuqi/counter.asp?name=hashylee2&ys=1&hidden=1"></script>

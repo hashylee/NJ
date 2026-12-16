@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="gb2312">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗集《一字三经》</title>
+
+    <!-- 优化的缓存刷新方案 -->
+    <script>
+        // 改进的缓存刷新机制
+        (function() {
+            // 检查是否有刷新标记
+            if(!sessionStorage.getItem('pageRefreshed')) {
+                // 设置刷新标记
+                sessionStorage.setItem('pageRefreshed', 'true');
+                
+                // 添加时间戳参数强制刷新
+                const url = new URL(window.location.href);
+                url.searchParams.set('refresh', Date.now());
+                
+                // 使用replace避免历史记录问题
+                window.location.replace(url.toString());
+            } else {
+                // 清除标记以备下次使用
+                sessionStorage.removeItem('pageRefreshed');
+            }
+        })();
+    </script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "幼圆", "YouYuan", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            color: #8B0000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+        
+        .book-container {
+            perspective: 2000px;
+            margin: 40px auto;
+            width: 500px;
+            height: 350px;
+            position: relative;
+        }
+        
+        .book {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateY(-25deg) rotateZ(0deg);
+            transition: transform 0.8s ease;
+            cursor: pointer;
+        }
+        
+        .book:hover {
+            transform: rotateX(15deg) rotateY(-15deg) rotateZ(0deg);
+        }
+        
+        .book-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B0000 0%, #6B0000 100%);
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateZ(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .book-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 8px;
+            margin-top: 30px;
+            text-align: center;
+            line-height: 1.2;
+            transform: translateZ(30px);
+        }
+        
+        .book-author {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-top: 20px;
+            transform: translateZ(30px);
+        }
+        
+        .book-seal {
+            position: absolute;
+            bottom: 50px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            background: #8B0000;
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateZ(30px);
+        }
+        
+        .book-seal:before {
+            content: "印";
+            font-size: 2rem;
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .book-spine {
+            position: absolute;
+            width: 40px;
+            height: 100%;
+            background: linear-gradient(to right, #6B0000 0%, #4B0000 100%);
+            transform: rotateY(-90deg) translateX(-20px);
+            border-radius: 5px 0 0 5px;
+        }
+        
+        .book-top {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom, #A52A2A 0%, #8B0000 100%);
+            transform: rotateX(90deg) translateY(-20px);
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .book-shadow {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            color: #8B0000;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .copyright p {
+            margin: 8px 0;
+        }
+        
+        .copyright a {
+            color: #8B0000;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .copyright a:hover {
+            color: #FF0000;
+            text-decoration: underline;
+        }
+        
+        .gold-line {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #FFD700, transparent);
+            margin: 15px auto;
+        }
+        
+        .decoration {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 5rem;
+            transform: rotate(-30deg);
+        }
+        
+        .decoration-2 {
+            bottom: 20%;
+            right: 5%;
+            font-size: 4rem;
+            transform: rotate(20deg);
+        }
+        
+        .pages {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            background: linear-gradient(to right, #F5F5DC 0%, #FFF8DC 10%, #FFF8DC 90%, #F5F5DC 100%);
+            border-radius: 3px 12px 12px 3px;
+            transform: translateZ(10px);
+        }
+        
+        .page-line {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @media (max-width: 600px) {
+            .book-container {
+                width: 90%;
+                height: 300px;
+            }
+            
+            .book-title {
+                font-size: 2.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script type="text/javascript">  
+    //刷新页面  
+    if(location.href.indexOf("refresh=1") === -1) {  
+           setTimeout(function() {  
+             location = location.href + "?refresh=1"  
+           },1)  
+    }  
+</script> 
+    <div class="container">
+        <div class="header">
+            <h1>诗集《一字三经》</h1>
+            <p>1989-1999年作品 · 经典珍藏版</p>
+        </div>
+        
+        <div class="book-container">
+            <div class="book floating">
+                <div class="book-cover">
+                    
+                    <p align="center" style="line-height: 100%; word-spacing: 0; margin: 0">　</p>
+<p align="center" style="line-height: 100%; word-spacing: 0; margin: 0">　</p>
+<p align="center" style="line-height: 100%; word-spacing: 0; margin: 0">
+<a href="yzsj/ml.html"><img border="0" src="pictures/yzsj1.jpg" width="524" height="349"></a></p>
+
+                <div class="book-spine"></div>
+                <div class="book-top"></div>
+                <div class="book-shadow"></div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p><font color="#FF0000">版权所有，保留所有权利，转发或出版预先联系。</font></p>
+            <p><a href="date/lxfs.htm" style="text-decoration: underline" target="_blank"><font color="#FF0000">（联系点击）</font></a></p>
+            <div class="gold-line"></div>
+            <p>Copyright(C) 1985-2026 www.hashylee.cn (hashylee.cn)</p>
+            <p><font color="#FF0000">All rights reserved.</font></p>
+        </div>
+    </div>
+    
+    <div class="decoration decoration-1">诗</div>
+    <div class="decoration decoration-2">经</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const book = document.querySelector('.book');
+            
+            // Add subtle mouse move effect
+            document.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                book.style.transform = `rotateX(${15 + y}deg) rotateY(${-25 + x}deg) rotateZ(0deg)`;
+            });
+            
+            // Reset position when mouse leaves
+            document.addEventListener('mouseleave', () => {
+                book.style.transform = 'rotateX(15deg) rotateY(-25deg) rotateZ(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>

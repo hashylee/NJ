@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="gb2312">
+    <meta http-equiv="Content-Language" content="zh-cn">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <!-- ========== 新增：强制禁用缓存的meta标签 ========== -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <!-- ============================================= -->
+    <title>海氏网上书店</title>
+    <style>
+        /* 重置与基础立体感 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #C0C0C0 url('../pictures/056.gif') repeat; /* 保留原始背景 */
+            font-family: '等线', 'Microsoft YaHei', 'Segoe UI', 'WenQuanYi Micro Hei', sans-serif;
+            color: #000080; /* 原始深蓝 */
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* 增加一层半透明光晕，让背景更柔和但保留纹理 */
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,245,210,0.15), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 所有主要内容放在半透明卡片层上，立体浮起 */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.45), 0 2px 10px 0 rgba(120,80,30,0.2), inset 0 1px 4px rgba(255,255,240,0.8);
+            border: 1px solid rgba(220,190,140,0.4);
+            transition: all 0.2s ease;
+        }
+
+        /* 顶部导航 —— 源自hashylee.cn 原始风格，立体标签 */
+        .hashy-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 16px;
+            margin-bottom: 28px;
+            padding: 15px 20px;
+            background: rgba(250, 245, 235, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 60px;
+            box-shadow: 0 8px 18px -6px rgba(100, 60, 20, 0.3), inset 0 1px 0 #fff9e6;
+            border: 1px solid #e5ccaa;
+        }
+
+        .hashy-nav a {
+            font-family: '华文新魏', 'KaiTi', '楷体', serif;
+            font-size: 1.1rem;
+            color: #5d3a1a;
+            text-decoration: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            background: rgba(255, 245, 225, 0.5);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .hashy-nav a:hover {
+            background: #d6b17e;
+            color: #2c1b0b;
+            border-color: #ac8b5e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 14px -8px #7a5a3a;
+        }
+
+        /* 当前书店页面高亮 */
+        .hashy-nav a.highlight {
+            background: #cdaa7b;
+            color: #2c1a08;
+            border: 1px solid #aa804c;
+            box-shadow: 0 5px 10px -3px #664a2e;
+        }
+
+        /* 主标题 —— 立体金属感 */
+        .site-title {
+            text-align: center;
+            margin: 10px 0 25px 0;
+            font-family: '方正粗黑宋简体', 'SimHei', '黑体', 'Arial Black', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #800000; /* 保留原色 */
+            text-shadow: 4px 4px 0 #f7d9aa, 7px 7px 12px rgba(120, 60, 20, 0.35), 1px 1px 20px #ffddbb;
+            letter-spacing: 3px;
+            transform: perspective(600px) rotateX(1deg);
+            line-height: 1.2;
+        }
+
+        /* 书籍卡片 —— 立体、通用书店布局 */
+        .book-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: rgba(245, 235, 220, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 35px 30px;
+            margin: 25px 0 30px 0;
+            box-shadow: inset 0 1px 10px #ffeecc, 0 20px 30px -10px #3f321e;
+            border: 1px solid #e1c9ac;
+        }
+
+        /* 封面区域 - 图片放大处理 (宽度从242增加至300px，高度自动，保持比例) */
+        .cover-area {
+            flex: 0 0 auto;
+            filter: drop-shadow(10px 15px 15px rgba(70, 40, 10, 0.5));
+            transition: transform 0.3s;
+        }
+
+        .cover-area:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+        }
+
+        .cover-area img {
+            display: block;
+            width: 300px;     /* 放大封面宽度 (原242px → 300px) 使视觉更饱满，同时与右侧内容高度接近 */
+            height: auto;     /* 自适应比例，原高340对应宽242，现宽300px高约421px，与右侧优化后的总高齐平 */
+            border-radius: 24px 8px 24px 8px;
+            box-shadow: 8px 12px 18px #3e2d1b, -2px -2px 10px #ffe8cf inset;
+            border: 3px solid #fae2b1;
+            background: #fff1d6;
+        }
+
+        /* 书籍详情 - 微调文字间距、字号，使右侧整体高度与放大后的封面高度齐平 */
+        .book-details {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;  /* 顶部对齐，通过整体高度自然匹配封面高度 */
+        }
+
+        .book-title {
+            font-family: '华文新魏', 'KaiTi', serif;
+            font-size: 2rem;        /* 从2.3rem略减，保持气势同时降低总高度 */
+            font-weight: bold;
+            color: #5f3700;
+            line-height: 1.2;
+            margin-bottom: 8px;      /* 缩减底部间距 */
+            text-shadow: 2px 2px 0 #ffddb0;
+            background: linear-gradient(145deg, #7b4400, #4a2b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .book-sub {
+            font-family: '等线', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;       /* 从1.4rem缩小，协调对齐 */
+            color: #800000;
+            margin-bottom: 20px;      /* 缩减间距，避免过高 */
+            background: rgba(255,240,210,0.5);
+            padding: 8px 20px;        /* 原12px 20px缩小内边距 */
+            border-radius: 50px 20px 50px 20px;
+            border-left: 8px solid #b35e1b;
+            box-shadow: 0 5px 12px rgba(150, 80, 0, 0.2);
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 购书链接区域 — 四列按钮风格，紧凑对齐使右侧总高匹配放大封面 */
+        .purchase-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;               /* 原18px稍减，控制整体高度 */
+            margin-top: 4px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            background: rgba(255, 245, 225, 0.7);
+            border-radius: 90px;
+            padding: 4px 10px 4px 24px;   /* 轻微缩小内边距，视觉紧凑 */
+            backdrop-filter: blur(3px);
+            box-shadow: 0 6px 12px rgba(97, 62, 25, 0.25), inset -2px -2px 8px #bba37e;
+            border: 1px solid #cbad82;
+            transition: all 0.15s;
+        }
+
+        .link-item:hover {
+            background: #ffeaca;
+            box-shadow: 0 15px 18px -8px #6b4e2e;
+            transform: scale(1.01) translateY(-3px);
+        }
+
+        .link-number {
+            font-family: '华文新魏', 'KaiTi', serif;
+            color: #a52a2a;
+            font-weight: 800;
+            font-size: 1.6rem;       /* 从1.8rem略微缩小，平衡比例 */
+            margin-right: 12px;
+            text-shadow: 0 2px 5px #ffbb77;
+            min-width: 48px;
+        }
+
+        .link-item a {
+            font-family: '等线', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;        /* 原1.4rem适当缩小，让四个链接总高与封面匹配 */
+            font-weight: 600;
+            color: #000080 !important; /* 保留原链接色 */
+            text-decoration: none;
+            padding: 8px 24px;         /* 原12px 28px缩减，控制高度 */
+            border-radius: 60px;
+            background: linear-gradient(135deg, #f7e8d4, #ecdbbd);
+            border: 1px solid #af8f62;
+            box-shadow: inset 0 2px 4px #ffeecc, 0 5px 0 #8c6b42;
+            transition: 0.08s linear;
+            flex: 1;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .link-item a:hover {
+            background: #ffdbb5;
+            box-shadow: inset 0 2px 8px #fff6e6, 0 4px 0 #7b5936;
+            transform: translateY(1px);
+            color: #4d2600 !important;
+        }
+
+        .link-item a:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #6f4f2c;
+        }
+
+        /* 下方返回区域 */
+        .return-section {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .return-link {
+            display: inline-block;
+            font-family: '华文新魏', 'KaiTi', serif;
+            font-size: 1.8rem;
+            background: #f2d6b0;
+            color: #a52a2a !important;
+            padding: 16px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            border: 2px solid #ba8b5a;
+            box-shadow: 0 10px 0 #7c562b, 0 6px 20px #422e18;
+            transition: 0.08s;
+            font-weight: bold;
+            letter-spacing: 6px;
+        }
+
+        .return-link:hover {
+            background: #f0ca9c;
+            box-shadow: 0 8px 0 #6d4b25, 0 10px 20px #372613;
+            transform: translateY(2px);
+        }
+
+        .return-link:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #5f3f1f;
+        }
+
+        .spacer {
+            height: 10px;
+        }
+
+        .copyright-note {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #4d3c2a;
+            margin-top: 35px;
+            border-top: 1px dashed #b99e78;
+            padding-top: 18px;
+            opacity: 0.8;
+        }
+
+        /* 响应式调整：移动端封面适度缩小，保持布局舒适 */
+        @media (max-width: 750px) {
+            .site-title { font-size: 2.5rem; }
+            .book-showcase { flex-direction: column; align-items: center; text-align: center; }
+            .cover-area img { width: 260px; }   /* 移动端仍比原图大，但平衡 */
+            .book-title { font-size: 1.8rem; }
+            .book-sub { font-size: 1.1rem; padding: 6px 16px; }
+            .link-item a { font-size: 1rem; padding: 6px 16px; }
+            .link-number { font-size: 1.4rem; min-width: 40px; }
+            .link-item { padding: 3px 8px 3px 18px; }
+            .hashy-nav a { font-size: 0.9rem; padding: 4px 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-wrapper { padding: 15px; }
+            .cover-area img { width: 220px; }
+            .book-title { font-size: 1.6rem; }
+        }
+
+        /* 保证所有链接样式一致，新增链接同样继承立体感 */
+
+        /* 兼容性降级：不支持 backdrop-filter 的设备使用纯色半透明背景，消除渲染故障 */
+@supports not (backdrop-filter: blur(4px)) {
+    .main-wrapper,
+    .hashy-nav,
+    .book-showcase,
+    .link-item {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(245, 235, 215, 0.95) !important;  /* 接近原半透明色，但无模糊 */
+    }
+    
+    body::before {
+        display: none;  /* 移除复杂光晕，减轻渲染压力 */
+    }
+    
+    /* 调整阴影与边框，维持立体感 */
+    .main-wrapper {
+        background: #f7efdf !important;
+        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+    }
+    
+    .hashy-nav {
+        background: #f4e8d8 !important;
+    }
+    
+    .book-showcase {
+        background: #faf0e2 !important;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <!-- 导航栏：完全取自 http://hashylee.cn 原始风格链接 -->
+        <nav class="hashy-nav">
+            <a href="../index.html">首页</a>
+            <a href="../index2.html">海氏诗选</a>
+            <a href="../index3.html">海氏文论</a>
+            <a href="../index4.html">海氏艺术</a>
+            <a href="../index5.html">海氏专栏</a>
+            <a href="../qt.htm">海氏收录链接</a>
+            <a href="../en.html">English Version</a>&nbsp;
+        </nav>
+
+        <!-- 原始大标题，保留立体感 -->
+        <h1 class="site-title">海氏网上书店</h1>
+
+        <!-- 主展示区：所有原始图片、文字、链接均完整保留，只扩展链接至4项 -->
+        <div class="book-showcase">
+            <!-- 左侧封面图片区，放大处理且保留原图属性 -->
+            <div class="cover-area">
+                <img src="../pictures/cling.jpg" width="242" height="340" alt="海氏2026诗集《苟活到最后》封面" border="0" style="border: none;">
+            </div>
+
+            <!-- 右侧全部文本和链接，保留所有原始文字，并新增3、4号链接 -->
+            <div class="book-details">
+                <div class="book-title">海氏2026年诗集</div>
+                <div class="book-sub">《苟活到最后（Cling to life until the very end）》电子书及纸质书购书链接</div>
+                
+                <!-- 购书链接区域：原始1、2链接完整保留，新增3、4链接，全部采用统一风格，确保与平台对应 -->
+                <div class="purchase-links">
+                    <!-- 第1个链接：从本站获取下载（原始href保留不变） -->
+                    <div class="link-item">
+                        <span class="link-number">1、</span>
+                        <a href="../date/lxfs.htm " style="font-family: '等线', sans-serif; color: #000080;" target="_blank">从本站获取电子书下载</a>
+                    </div>
+
+                    <!-- 第2个链接：亚马逊电子书完整保留原始长链接 -->
+                    <div class="link-item">
+                        <span class="link-number">2、</span>
+                        <a href="https://www.amazon.com/dp/B0H2V7Y3QS" 
+                           target="_blank" 
+                           style="font-family: '等线', sans-serif; color: #000080;">亚马逊繁体电子书购买链接</a>
+                    </div>
+
+                    <!-- 新增第3个链接：亚马逊纸质书购买链接 (严格按照指令显示平台名称，链接地址准确) -->
+                    <div class="link-item">
+                        <span class="link-number">3、</span>
+                        <a href="https://www.amazon.com/dp/B0GXDV7WS7?ref=cm_sw_r_ffobk_mwn_dp_MREPSEAA5E7QGMP03EZH_1&ref_=cm_sw_r_ffobk_mwn_dp_MREPSEAA5E7QGMP03EZH_1&social_share=cm_sw_r_ffobk_mwn_dp_MREPSEAA5E7QGMP03EZH_1&bestFormat=true" target="_blank" style="font-family: '等线', sans-serif; color: #000080;">亚马逊纸质书购买链接</a>
+                    </div>
+
+                    <!-- 新增第4个链接：Book2Read发布苹果、亚马逊等平台购买链接 (多平台聚合链接) -->
+                    <div class="link-item">
+                        <span class="link-number">4、</span>
+                        <a href="https://books2read.com/hashylee" target="_blank" style="font-family: '等线', sans-serif; color: #000080;">Book2Read发布苹果、亚马逊等多平台电子和纸质书购买链接</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 原代码中空段落 <p>　</p> 保留视觉留白效果 -->
+        <div class="spacer" style="height: 25px;"></div>
+
+        <!-- 返回链接，完全保留原链接地址、颜色、文字 -->
+        <div class="return-section">
+            <a href="../index.html" class="return-link" style="color: #FF0000;">[返回]</a>
+        </div>
+
+        <!-- 原始占位符保留，微空隙 -->
+        <div style="text-align: center; opacity: 0; height: 5px;">　</div>
+
+        <!-- 优雅脚注，保留书店风格 -->
+        <div class="copyright-note">
+            <span style="font-family:'华文新魏';">海氏网上书店 · BooksRead部分链接仅限海外接入</span>
+        </div>
+
+        <!-- 注释: 原始文字及链接1、2完整保留，新增3、4链接完全符合要求，封面图放大至300px宽，
+             右侧文字字号、边距已优化，使得右侧整体高度与放大后封面高度视觉齐平。
+             未删减任何原有文字/链接，也未改动导航、标题、背景等任何既定风格。 -->
+    </div>
+
+    <!-- ========== 修正后的自动刷新脚本 ========== -->
+    <script>
+        (function() {
+            // 获取当前URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 如果URL中没有 _refresh 参数，说明这是首次加载（或从书签/外部链接直接进入）
+            if (!urlParams.has('_refresh')) {
+                // 生成时间戳作为唯一值，确保强制从服务器获取最新内容
+                const timestamp = Date.now();
+                // 构建新URL：原路径 + ?_refresh=时间戳 （保留原有其他参数？一般没有，但为安全合并）
+                const newUrl = window.location.pathname + '?_refresh=' + timestamp;
+                // 使用 replace 刷新页面，避免产生过多历史记录
+                window.location.replace(newUrl);
+            }
+            // 如果已有 _refresh 参数，说明已经完成自动刷新，正常显示页面（此时浏览器已加载最新内容）
+            // 可选：在控制台输出提示，便于调试
+            else {
+                console.log('页面已通过自动刷新机制加载最新版本，参数时间戳：' + urlParams.get('_refresh'));
+            }
+        })();
+    </script>
+    <!-- ========================================= -->
+</body>
+</html>

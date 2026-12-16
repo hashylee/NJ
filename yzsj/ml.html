@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="gb2312">
+    <title>目 录 - 《一字三经》诗集</title>
+ <!-- 优化的缓存刷新方案 -->
+    <script>
+        // 改进的缓存刷新机制
+        (function() {
+            // 检查是否有刷新标记
+            if(!sessionStorage.getItem('pageRefreshed')) {
+                // 设置刷新标记
+                sessionStorage.setItem('pageRefreshed', 'true');
+                
+                // 添加时间戳参数强制刷新
+                const url = new URL(window.location.href);
+                url.searchParams.set('refresh', Date.now());
+                
+                // 使用replace避免历史记录问题
+                window.location.replace(url.toString());
+            } else {
+                // 清除标记以备下次使用
+                sessionStorage.removeItem('pageRefreshed');
+            }
+        })();
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "华文楷体", "楷体", "STKaiti", serif;
+        }
+        
+        body {
+            background: #f5f0e1 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f5f0e1"/><path d="M20,20 L80,80 M80,20 L20,80" stroke="%23e8dcc7" stroke-width="0.5" stroke-opacity="0.3"/></svg>');
+            color: #3a2615;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 253, 248, 0.92);
+            border: 1px solid #d9c9a9;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #8b0000, #a52a2a, #8b0000);
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px 0 30px;
+            border-bottom: 2px solid #d9c9a9;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            color: #8b0000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 8px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #5d4037;
+            letter-spacing: 3px;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 6rem;
+            color: rgba(139, 0, 0, 0.05);
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: 20px;
+            left: 30px;
+            transform: rotate(-15deg);
+        }
+        
+        .decoration-2 {
+            bottom: 20px;
+            right: 30px;
+            transform: rotate(15deg);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .column {
+            width: 48%;
+        }
+        
+        .poem-item {
+            padding: 8px 0;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #d9c9a9;
+        }
+        
+        .poem-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #3a2615;
+            flex-grow: 1;
+            padding-right: 10px;
+        }
+        
+        .poem-number {
+            font-size: 0.95rem;
+            color: #8b0000;
+            white-space: nowrap;
+        }
+        
+        /* 链接样式 - 立体效果 */
+        .poem-item a {
+            text-decoration: none;
+            color: #8b0000;
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 500px;
+            padding: 0 3px;
+        }
+        
+        .poem-item a:before {
+            content: attr(data-title);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: rgba(255, 215, 0, 0.7);
+            transform: translateZ(-5px);
+            z-index: -1;
+        }
+        
+        .poem-item a:after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #8b0000;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .poem-item a:hover {
+            color: #5a0000;
+            transform: translateY(-2px);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .poem-item a:hover:after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .poem-item a:active {
+            transform: translateY(0);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #d9c9a9;
+        }
+        
+        .return-btn {
+            display: inline-block;
+            padding: 8px 25px;
+            background: #8b0000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid #5a0000;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .return-btn:hover {
+            background: #5a0000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #7d6b58;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .column {
+                width: 100%;
+            }
+            
+            .column:first-child {
+                margin-bottom: 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="decoration decoration-1">诗</div>
+        <div class="decoration decoration-2">经</div>
+        
+        <div class="header">
+            <h1>目　　录</h1>
+            <p>《一字三经》诗集（1989-1999）</p>
+        </div>
+        
+        <div class="content">
+            <div class="column">
+                <div class="poem-item">
+                    <a href="001.html" data-title="风水" class="poem-title">风水</a>
+                    <span class="poem-number">No.001</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">停顿</span>
+                    <span class="poem-number">No.002</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">读武照</span>
+                    <span class="poem-number">No.003</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">为你思想（一）</span>
+                    <span class="poem-number">No.004</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">为你思想（二）</span>
+                    <span class="poem-number">No.005</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">理解</span>
+                    <span class="poem-number">No.006</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">死亡的那些日子</span>
+                    <span class="poem-number">No.007</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">悲伤</span>
+                    <span class="poem-number">No.008</span>
+                </div>
+                <div class="poem-item">
+                    <a href="009.html" data-title="一字三经（1993年长篇）" class="poem-title">一字三经（1993年长篇）</a>
+                    <span class="poem-number">No.009</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">醒（一）</span>
+                    <span class="poem-number">No.010</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">醒（二）</span>
+                    <span class="poem-number">No.011</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">醒（三）</span>
+                    <span class="poem-number">No.012</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">醒（四）</span>
+                    <span class="poem-number">No.013</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">年夜</span>
+                    <span class="poem-number">No.014</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">遁甲</span>
+                    <span class="poem-number">No.015</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">摇滚音乐会</span>
+                    <span class="poem-number">No.016</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">出席</span>
+                    <span class="poem-number">No.017</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">欺骗</span>
+                    <span class="poem-number">No.018</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">广告</span>
+                    <span class="poem-number">No.019</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">壁画</span>
+                    <span class="poem-number">No.020</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">无题（一）</span>
+                    <span class="poem-number">No.021</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">润德里</span>
+                    <span class="poem-number">No.022</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">路说</span>
+                    <span class="poem-number">No.023</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">无题（二）</span>
+                    <span class="poem-number">No.024</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（一）</span>
+                    <span class="poem-number">No.025</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（二）</span>
+                    <span class="poem-number">No.026</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（三）</span>
+                    <span class="poem-number">No.027</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（四）</span>
+                    <span class="poem-number">No.028</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（五）</span>
+                    <span class="poem-number">No.029</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">过程（六）</span>
+                    <span class="poem-number">No.030</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">无题（三）</span>
+                    <span class="poem-number">No.031</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">山鬼</span>
+                    <span class="poem-number">No.032</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">无题（四）</span>
+                    <span class="poem-number">No.033</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">无题（五）</span>
+                    <span class="poem-number">No.034</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">某夜之想</span>
+                    <span class="poem-number">No.035</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">为你送行</span>
+                    <span class="poem-number">No.036</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">故事分析（一）</span>
+                    <span class="poem-number">No.037</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">生日</span>
+                    <span class="poem-number">No.038</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">终点</span>
+                    <span class="poem-number">No.039</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">故事分析（二）</span>
+                    <span class="poem-number">No.040</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">情劫</span>
+                    <span class="poem-number">No.041</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">在途中</span>
+                    <span class="poem-number">No.042</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">LISA MATTHEWS</span>
+                    <span class="poem-number">No.043</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">一本书</span>
+                    <span class="poem-number">No.044</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">简历</span>
+                    <span class="poem-number">No.045</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">墓</span>
+                    <span class="poem-number">No.046</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">故事分析（三）</span>
+                    <span class="poem-number">No.047</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">想念北京</span>
+                    <span class="poem-number">No.048</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">腊月之约</span>
+                    <span class="poem-number">No.049</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">转变</span>
+                    <span class="poem-number">No.050</span>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="poem-item">
+                    <span class="poem-title">伤痕</span>
+                    <span class="poem-number">No.051</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">他们关心的是我的中国语言</span>
+                    <span class="poem-number">No.052</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">送别</span>
+                    <span class="poem-number">No.053</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">画</span>
+                    <span class="poem-number">No.054</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">致孟秋或者别的可能的称呼</span>
+                    <span class="poem-number">No.055</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">一曲难忘</span>
+                    <span class="poem-number">No.056</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">父亲雨</span>
+                    <span class="poem-number">No.057</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">远处的牛羊</span>
+                    <span class="poem-number">No.058</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">源</span>
+                    <span class="poem-number">No.059</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">圣诞前夜</span>
+                    <span class="poem-number">No.060</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">孤立</span>
+                    <span class="poem-number">No.061</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">神话</span>
+                    <span class="poem-number">No.062</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">越南</span>
+                    <span class="poem-number">No.063</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">走出画室</span>
+                    <span class="poem-number">No.064</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">南京公墓</span>
+                    <span class="poem-number">No.065</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">囚鸟</span>
+                    <span class="poem-number">No.066</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">赠女友殷华</span>
+                    <span class="poem-number">No.067</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">致孟春</span>
+                    <span class="poem-number">No.068</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">致孟秋</span>
+                    <span class="poem-number">No.069</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">隔江相望</span>
+                    <span class="poem-number">No.070</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">大鸟</span>
+                    <span class="poem-number">No.071</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">科技的情绪</span>
+                    <span class="poem-number">No.072</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">走失</span>
+                    <span class="poem-number">No.073</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">十天</span>
+                    <span class="poem-number">No.074</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">夏日的寓言</span>
+                    <span class="poem-number">No.075</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">禅说</span>
+                    <span class="poem-number">No.076</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">南京童话</span>
+                    <span class="poem-number">No.077</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">这时</span>
+                    <span class="poem-number">No.078</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">英雄</span>
+                    <span class="poem-number">No.079</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">时间</span>
+                    <span class="poem-number">No.080</span>
+                </div>
+                <div class="poem-item">
+                    <a href="081.html" data-title="和我一起唱摇滚" class="poem-title">和我一起唱摇滚</a>
+                    <span class="poem-number">No.081</span>
+                </div>
+                <div class="poem-item">
+                    <a href="082.html" data-title="狮子" class="poem-title">狮子</a>
+                    <span class="poem-number">No.082</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">对话</span>
+                    <span class="poem-number">No.083</span>
+                </div>
+                <div class="poem-item">
+                    <a href="084.html" data-title="喀什行" class="poem-title">喀什行</a>
+                    <span class="poem-number">No.084</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">镜子</span>
+                    <span class="poem-number">No.085</span>
+                </div>
+                <div class="poem-item">
+                    <a href="086.html" data-title="隐逸" class="poem-title">隐逸</a>
+                    <span class="poem-number">No.086</span>
+                </div>
+                <div class="poem-item">
+                    <a href="087.html" data-title="哲学问题" class="poem-title">哲学问题</a>
+                    <span class="poem-number">No.087</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">地方色彩</span>
+                    <span class="poem-number">No.088</span>
+                </div>
+                <div class="poem-item">
+                    <a href="089.html" data-title="臆想" class="poem-title">臆想</a>
+                    <span class="poem-number">No.089</span>
+                </div>
+                <div class="poem-item">
+                    <a href="090.html" data-title="莫高窟" class="poem-title">莫高窟</a>
+                    <span class="poem-number">No.090</span>
+                </div>
+                <div class="poem-item">
+                    <a href="091.html" data-title="火焰山" class="poem-title">火焰山</a>
+                    <span class="poem-number">No.091</span>
+                </div>
+                <div class="poem-item">
+                    <a href="092.html" data-title="交河故城" class="poem-title">交河故城</a>
+                    <span class="poem-number">No.092</span>
+                </div>
+                <div class="poem-item">
+                    <a href="093.html" data-title="庄周的蝴蝶" class="poem-title">庄周的蝴蝶</a>
+                    <span class="poem-number">No.093</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">同眠</span>
+                    <span class="poem-number">No.094</span>
+                </div>
+                <div class="poem-item">
+                    <span class="poem-title">相思</span>
+                    <span class="poem-number">No.095</span>
+                </div>
+                <div class="poem-item">
+                    <a href="096.html" data-title="天山水" class="poem-title">天山水</a>
+                    <span class="poem-number">No.096</span>
+                </div>
+                <div class="poem-item">
+                    <a href="097.html" data-title="绝唱" class="poem-title">绝唱</a>
+                    <span class="poem-number">No.097</span>
+                </div>
+                <div class="poem-item">
+                    <a href="098.html" data-title="动作" class="poem-title">动作</a>
+                    <span class="poem-number">No.098</span>
+                </div>
+                <div class="poem-item">
+                    <a href="099.html" data-title="距离" class="poem-title">距离</a>
+                    <span class="poem-number">No.099</span>
+                </div>
+                <div class="poem-item">
+                    <a href="100.html" data-title="想象" class="poem-title">想象</a>
+                    <span class="poem-number">No.100</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <a href="../index2.html" class="return-btn">返回首页</a>
+            <p class="copyright">Copyright(C) 1985-2025 www.hashylee.cn (hashylee.cn) All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

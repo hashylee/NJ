@@ -1,0 +1,34 @@
+<html>
+
+<body>
+<style>
+body{background-image:url(pictures/056.gif);
+background-repeat:repeat;background-position:center}
+</style>
+    <!-- 优化的缓存刷新方案 -->
+    <script>
+        // 改进的缓存刷新机制
+        (function() {
+            // 检查是否有刷新标记
+            if(!sessionStorage.getItem('pageRefreshed')) {
+                // 设置刷新标记
+                sessionStorage.setItem('pageRefreshed', 'true');
+                
+                // 添加时间戳参数强制刷新
+                const url = new URL(window.location.href);
+                url.searchParams.set('refresh', Date.now());
+                
+                // 使用replace避免历史记录问题
+                window.location.replace(url.toString());
+            } else {
+                // 清除标记以备下次使用
+                sessionStorage.removeItem('pageRefreshed');
+            }
+        })();
+    </script> 
+<script language=javascript src=http://61.135.129.87/front/board/myweb_board.jsp?myBoard_Id=B568E913127C476FD18863756D3DB49D></script>
+
+</body>
+</html>
+
+ 
